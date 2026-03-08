@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mandelbrot — Subapp</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>body{margin:0;background:#111}</style>
+</head>
+<body>
+  <div id="app">
+    <div class="frame">
+      <div id="preview-container">
+        <canvas id="preview"></canvas>
+      </div>
+      <div id="controls">
+      <p class="nav"><a id="backBtn" href="../../index.html">← Back to Apps</a></p>
+      <h2>Mandelbrot Parameters</h2>
+      <div id="gui"></div>
+      <div class="buttons">
+        <button id="renderBtn">Render (preview)</button>
+        <button id="saveBtn">Save Image</button>
+      </div>
+      <p style="font-size:0.9rem;color:#666">Preview is the canvas on the left (GPU fragment shader). You can request larger output resolution before saving.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dat.gui@0.7.9/build/dat.gui.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

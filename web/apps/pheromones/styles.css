@@ -1,0 +1,33 @@
+:root{--bg:#0b0b0c;--panel:#0f1011;--accent:#9fd6ff;--muted:#9aa}
+html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#ddd}
+#container{display:flex;height:100vh;box-sizing:border-box}
+#canvasWrap{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;position:relative}
+#sim{max-width:100%;max-height:100%;background:#000;display:block}
+#overlay{position:absolute;left:0;top:0;display:block;pointer-events:none;z-index:3}
+#sim{z-index:2;position:relative}
+#sidebar{width:360px;max-width:42vw;min-width:260px;background:var(--panel);padding:14px;box-sizing:border-box;border-left:1px solid rgba(255,255,255,0.03);overflow-y:auto;overflow-x:hidden}
+#sidebar h1{margin:0 0 8px 0;font-size:18px}
+.control{margin:8px 0}
+.control label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.control input[type=range]{width:100%}
+.buttons{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.buttons button{flex:1 1 90px;padding:8px;background:#121213;border:1px solid rgba(255,255,255,0.03);color:#cfe;cursor:pointer;min-width:80px}
+
+/* ensure form controls don't cause horizontal overflow */
+.control input,.control select,.control textarea{max-width:100%;box-sizing:border-box}
+.control input[type=number]{width:100%}
+.small{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* compact UI when hidden */
+.hiddenSidebar #sidebar{display:none}
+
+/* fullscreen canvas adjustments */
+:fullscreen canvas{width:100vw;height:100vh}
+
+/* popped-out state: add larger padding and allow canvas to stretch */
+.poppedOut #canvasWrap{padding:40px}
+.poppedOut #sim{max-width:none;max-height:none;width:100%;height:100%;}
+
+/* Back/navigation small bar placed above sidebar content */
+#sidebar .nav{margin:0 0 12px 0;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.02)}
+#sidebar .nav a{color:var(--accent);text-decoration:none;font-weight:600}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apps Launcher</title>
+  <style>
+    body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#ddd;font-family:Arial,Helvetica,sans-serif}
+    .launcher{width:min(1100px,95vw);display:flex;gap:20px}
+    .card{background:#0f1011;padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.6);flex:1}
+    a.app-link{color:#9fd6ff;text-decoration:none}
+    .card h2{margin-top:0}
+  </style>
+</head>
+<body>
+  <div class="launcher">
+    <div class="card">
+      <h2>Mandelbrot</h2>
+      <p>GPU-accelerated Mandelbrot renderer demo. Click to open.</p>
+      <p><a class="app-link" href="apps/mandelbrot/index.html">Open Mandelbrot subapp →</a></p>
+    </div>
+    <div class="card">
+      <h2>Pheromone Agents</h2>
+      <p>An interactive agent-based pheromone demo with controls for speed, agent count, deposit, and heading spread.</p>
+      <p><a class="app-link" href="apps/pheromones/index.html">Open Pheromones app →</a></p>
+    </div>
+  </div>
+</body>
+</html>

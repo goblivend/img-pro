@@ -1,0 +1,34 @@
+:root{
+  --bg:#1e1e1e;
+  --panel:#111214;
+  --accent:#3aa0ff;
+  --text:#e6e6e6;
+}
+#html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+
+/* Center a frame that keeps a 16:9 aspect ratio and scales to the viewport */
+#app{display:flex;width:100vw;height:100vh;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+.frame{width:min(95vw, calc(95vh * 16/9));aspect-ratio:16/9;display:flex;align-items:stretch;gap:18px}
+
+/* Left preview: square matching the frame height */
+#preview-container{height:100%;aspect-ratio:1/1;background:#000;box-shadow:0 6px 18px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center}
+#preview{width:100%;height:100%;display:block}
+
+/* Right controls take remaining width and scroll if needed */
+#controls{flex:1;height:100%;padding:20px;background:var(--panel);box-sizing:border-box;border-radius:6px;color:var(--text);overflow:auto}
+#controls h2{margin-top:0}
+.buttons{margin-top:12px}
+button{background:var(--accent);color:#fff;border:none;padding:8px 12px;margin-right:8px;border-radius:4px;cursor:pointer}
+button:active{transform:translateY(1px)}
+
+/* Back/navigation small bar placed above controls */
+.nav{margin:0 0 12px 0;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.02);}
+.nav a{color:var(--accent);text-decoration:none;font-weight:600}
+
+
+@media (max-width:900px){
+  /* stack vertically on narrow screens */
+  .frame{flex-direction:column;aspect-ratio:initial;width:100%;height:auto}
+  #preview-container{width:100%;aspect-ratio:16/9}
+  #controls{width:100%;height:auto;margin-top:12px}
+}

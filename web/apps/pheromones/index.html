@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pheromone Agents</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="container">
+    <div id="canvasWrap">
+      <canvas id="sim"></canvas>
+    </div>
+    <aside id="sidebar">
+      <p class="nav" style="margin:8px;padding:8px;color:#ddd"><a id="backBtn" href="../../index.html" style="color:#9cf;text-decoration:none">← Back to Apps</a></p>
+      <h1>Pheromone Agents</h1>
+      <div class="control"><label>Resolution <span id="resVal"></span></label>
+        <input id="resolutionRange" type="range" min="32" max="2048" step="1" value="256">
+        <input id="resolutionNumber" type="number" min="32" max="4096" value="256" style="width:90px;margin-left:8px">
+        <!-- resize mode removed: always scale contents by default -->
+      </div>
+      <div class="control"><label><input id="wrap" type="checkbox" checked> Wrap edges (toroidal)</label></div>
+      <div class="control"><label>Speed <span id="speedVal"></span></label><input id="speed" type="range" min="0" max="4" step="0.01" value="1"></div>
+      <div class="control"><label>Agents <span id="agentsVal"></span></label>
+        <input id="agentsLog" type="range" min="0" max="1000" step="1" value="300">
+        <input id="agentsNumber" type="number" min="1" max="100000000" value="800" style="width:120px;margin-left:8px">
+      </div>
+      <div class="control"><label>Deposit <span id="depositVal"></span></label><input id="deposit" type="range" min="0" max="5" step="0.1" value="1"></div>
+      <div class="control"><label>Evaporation <span id="evapVal"></span></label><input id="evap" type="range" min="0" max="0.1" step="0.001" value="0.01"></div>
+      <div class="control"><label>Blur (diffuse) <span id="blurVal"></span></label><input id="blur" type="range" min="0" max="1" step="0.01" value="0.2"></div>
+      <div class="control"><label>Heading spread (0–128) <span id="spreadVal"></span></label><input id="spread" type="range" min="0" max="128" step="1" value="8"></div>
+      <div class="control"><label>Sensing distance <span id="senseVal"></span></label><input id="sense" type="range" min="1" max="32" step="1" value="6"></div>
+      <div class="control"><label>Presets</label>
+        <select id="preset">
+          <option value="random">Random positions & headings</option>
+          <option value="disc">Disc: positions in disk, heading to center</option>
+          <option value="ring">Ring: positions on circumference, clockwise heading</option>
+          <option value="grid">Grid: evenly spaced positions, random headings</option>
+          <option value="center">All at center, random heading</option>
+        </select>
+        <button id="applyPreset" style="margin-left:8px">Apply</button>
+      </div>
+      <div class="control"><label>Colors</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="font-size:12px;color:#aaa;margin:0">Pheromone</label>
+          <input id="pherColor" type="color" value="#ffc966">
+          <label style="font-size:12px;color:#aaa;margin:0">Background</label>
+          <input id="bgColor" type="color" value="#000000">
+        </div>
+      </div>
+      <!-- debug overlay removed -->
+      <div class="control"><label>Iterations per frame <span id="iterVal"></span> | IPS: <span id="ipsVal">0</span></label>
+        <input id="itersPerFrame" type="range" min="1" max="200" step="1" value="1">
+      </div>
+      <div class="control"><label>Canvas Size <span id="canvasSizeVal"></span></label></div>
+      <div class="control"><label>GPU readback every N frames <span id="readbackVal"></span></label>
+        <input id="readbackRate" type="range" min="1" max="60" step="1" value="1">
+      </div>
+      <div class="buttons">
+        <button id="fullscreen">Fullscreen</button>
+        <button id="popSettingsBtn">Pop Out Settings</button>
+        <button id="toggleSidebar">Hide Controls</button>
+        <button id="reset">Reset</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="stepBtn">Step</button>
+      </div>
+      <p class="small">Resize the window to fit; click Fullscreen for immersive view.</p>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
