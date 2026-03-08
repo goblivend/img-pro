@@ -15,7 +15,7 @@
 ## Running
 
 ```powershell
-del mandelbrot.exe && icpx.exe -fsycl mandelbrot.cpp -o mandelbrot.exe
+del cpp\mandelbrot.exe && icpx.exe -fsycl cpp\mandelbrot.cpp -o cpp\mandelbrot.exe
 ```
 
 ## Web Mandelbrot GPU app
@@ -41,7 +41,7 @@ Modern browsers require ES modules to be served with proper MIME types and do no
 Recommended (Python built-in server that fixes MIME for `.js`):
 
 ```powershell
-python serve.py 8000
+python scripts\serve.py 8000
 # then open http://localhost:8000/web/index.html
 ```
 

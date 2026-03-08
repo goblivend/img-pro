@@ -1,0 +1,8 @@
+# Ignore common build artifacts and editor folders
+*.exe
+*.png
+build/
+bin/
+obj/
+.vscode/
+*.log
